@@ -1,0 +1,79 @@
+// LINQ Basics Functions
+//ForEach
+//Select
+//OrderBy
+//ThenBy
+//Where
+//First /FirstOrDefault
+//Last / LastOrDefault
+//Single / SingleOrDefault
+//Take
+//Skip
+//DistinctBy
+//Any
+//All
+//Sum
+//Average
+//Min/ MinBy
+//Max / MaxBy
+==============================================================
+using System.Collections.Generic;
+using System.Linq;
+
+using System;
+
+public class HelloWorld
+{
+    public static void Main(string[] args)
+    {
+       List<Employee> employees=DataManager.GetData();
+       
+       //LINQ Where
+       employees=employees.Where(e=>e.Age>35).ToList();
+       
+       employees.ForEach(employee=>Console.WriteLine("Id: {0},First Name: {1},Age:{2}",employee.Id,employee.FirstName,employee.Age));
+       
+       
+    //   //LINQ OrderBy
+    //   employees= employees.OrderByDescending(e=>e.FirstName).ThenBy(e=>e.Age).ToList();
+    //   employees.ForEach(employee=>Console.WriteLine("Id: {0},First Name: {1},Age:{2}",employee.Id,employee.FirstName,employee.Age));
+      
+      
+    //   //LINQ Select
+    //   IEnumerable<string> names= employees.Select(e=>e.FirstName);
+    //   foreach(string name in names){
+    //       Console.WriteLine(name);
+    //   };
+       
+       //LINQ ForEach
+       
+    //   employees.ForEach(employee=>Console.WriteLine("Id: {0},First Name: {1}",employee.Id,employee.FirstName));
+       
+    //   foreach(Employee employee in employees)
+    //   {
+    //  Console.WriteLine("ID: {0},FirstName: {1}",employee.Id,employee.FirstName);
+    //   }
+    }
+
+        public class Employee
+        {
+            public int Id {get; set;}
+            public string FirstName {get; set;}
+            public int Age {get; set;}
+        }
+       public class DataManager
+        {
+        public static List<Employee> GetData()
+        {
+            return new List<Employee>
+            {
+                new Employee {Id=1,FirstName="Jhon",Age=28},
+                new Employee {Id=2,FirstName="Mic",Age=35},
+                new Employee {Id=3,FirstName="Milton", Age=56},
+                new Employee {Id=4,FirstName="Milton",Age=36},
+                new Employee {Id=5,FirstName="Nabi",Age=36}
+            };
+        }
+        
+    }  
+}
